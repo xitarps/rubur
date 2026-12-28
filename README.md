@@ -2,6 +2,8 @@
 
 Editor de texto gráfico em Ruby (GTK 3), organizado em MVC.
 
+![Rubur com o tema Ruby: explorador de arquivos, abas e realce de sintaxe](docs/screenshot.png)
+
     bin/rubur                 # abre um arquivo novo
     bin/rubur arquivo.rb      # abre arquivos
     bin/rubur meu_projeto/    # abre uma pasta na barra lateral
