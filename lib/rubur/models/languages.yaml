@@ -1,0 +1,161 @@
+# Languages known to the editor. `indent_after` is a regexp: when the text
+# before the cursor matches it, Enter indents one extra level. `dedent_on` is a
+# regexp for the line being typed: when it matches (`end`, `}`...) the line is
+# pulled back to the indentation of the line that opened the block.
+Ruby:
+  extensions: [.rb, .rake, .gemspec, .ru]
+  filenames: [Gemfile, Rakefile, Guardfile]
+  comment: "#"
+  symbols: true
+  blocks: ruby
+  dedent_on: '\A\s*(end|else|elsif|when|rescue|ensure)\z'
+  heredocs: true
+  multiline_quotes: ['"', "'"]
+  multiline:
+    - { open: '=begin', close: '=end', style: comment, line_start: true }
+  indent_after: '(\b(do|then|begin|else|ensure)\b|[{\[(])\s*(\|[^|]*\|)?\z|\A\s*(def|class|module|if|unless|while|until|case|for|elsif|when|rescue)\b(?!.*\bend\b)'
+  keywords: >-
+    alias and begin break case class def defined? do else elsif end ensure
+    false for if in module next nil not or redo rescue retry return self
+    super then true undef unless until when while yield require
+    require_relative attr_reader attr_writer attr_accessor private
+    protected public raise puts
+
+Python:
+  extensions: [.py]
+  comment: "#"
+  backslash_continues: true
+  multiline:
+    - { open: '"""', close: '"""', style: string }
+    - { open: "'''", close: "'''", style: string }
+  indent: "    "
+  dedent_on: '\A\s*(else|elif|except|finally)\b.*:\z'
+  indent_after: ':\s*(#.*)?\z'
+  keywords: >-
+    False None True and as assert async await break class continue def del
+    elif else except finally for from global if import in is lambda
+    nonlocal not or pass raise return try while with yield self print
+
+JavaScript: &c_like
+  extensions: [.js, .mjs, .jsx, .ts, .tsx]
+  comment: "//"
+  block_comment: true
+  blocks: braces
+  backslash_continues: true
+  quotes: ['"', "'", "`"]
+  multiline:
+    - { open: '/*', close: '*/', style: comment }
+    - { open: '`', close: '`', style: string }
+  indent_after: '[{\[(]\s*\z'
+  dedent_on: '\A\s*[}\])]\z'
+  keywords: >-
+    break case catch class const continue default delete do else export
+    extends finally for function if import in instanceof let new return
+    super switch this throw try typeof var void while yield async await of
+    null undefined true false
+
+C/C++:
+  <<: &base
+    comment: "//"
+    block_comment: true
+    blocks: braces
+    backslash_continues: true
+    multiline:
+      - { open: '/*', close: '*/', style: comment }
+    indent: "    "
+    indent_after: '[{\[(]\s*\z'
+    dedent_on: '\A\s*[}\])]\z'
+  extensions: [.c, .h, .cc, .cpp, .hpp, .cxx]
+  keywords: >-
+    if else for while do switch case break continue return goto typedef
+    struct enum union sizeof static const extern inline class public
+    private protected namespace template typename using new delete virtual
+    nullptr true false void int char float double long short unsigned
+    signed bool auto
+
+Java:
+  <<: *base
+  extensions: [.java]
+  multiline:
+    - { open: '/*', close: '*/', style: comment }
+    - { open: '"""', close: '"""', style: string }
+  keywords: >-
+    abstract boolean break byte case catch char class continue default do
+    double else enum extends final finally float for if implements import
+    instanceof int interface long new package private protected public
+    return short static super switch this throw throws try void while true
+    false null
+
+Go:
+  <<: *base
+  indent: "\t"
+  backslash_continues: false
+  extensions: [.go]
+  quotes: ['"', "'", "`"]
+  multiline:
+    - { open: '/*', close: '*/', style: comment }
+    - { open: '`', close: '`', style: string, escapes: false }
+  keywords: >-
+    break case chan const continue default defer else for func go goto if
+    import interface map package range return select struct switch type
+    var true false nil
+
+Rust:
+  <<: *base
+  extensions: [.rs]
+  quotes: ['"'] # a lone ' is usually a lifetime, not a string
+  multiline_quotes: ['"']
+  keywords: >-
+    as async await break const continue crate else enum extern false fn for
+    if impl in let loop match mod move mut pub ref return self Self static
+    struct trait true type unsafe use where while
+
+Zig:
+  <<: *base
+  block_comment: false
+  backslash_continues: false
+  multiline: []
+  line_strings: '\\'
+  extensions: [.zig, .zon]
+  keywords: >-
+    addrspace align allowzero and anyframe anytype asm async await break
+    callconv catch comptime const continue defer else enum errdefer error
+    export extern fn for if inline linksection noalias noinline nosuspend
+    opaque or orelse packed pub resume return struct suspend switch test
+    threadlocal try union unreachable usingnamespace var volatile while
+    true false null undefined
+
+Elixir:
+  extensions: [.ex, .exs]
+  comment: "#"
+  multiline_quotes: ['"', "'"]
+  multiline:
+    - { open: '"""', close: '"""', style: string }
+    - { open: "'''", close: "'''", style: string }
+  symbols: true
+  blocks: elixir
+  indent_after: '(\bdo|->)\s*\z'
+  dedent_on: '\A\s*(end|else|rescue|catch|after)\z'
+  keywords: >-
+    def defp defmodule defmacro defmacrop defprotocol defimpl defguard
+    defdelegate defstruct do end fn if else unless case cond when with for
+    try catch rescue after raise reraise throw import require alias use quote
+    unquote receive send nil true false and or not in
+
+Shell:
+  extensions: [.sh, .bash, .zsh]
+  comment: "#"
+  heredocs: true
+  multiline_quotes: ['"', "'"]
+  indent_after: '\b(then|do)\s*\z|\{\s*\z'
+  dedent_on: '\A\s*(fi|done|esac|else|elif|\})\z'
+  keywords: >-
+    if then else elif fi for while do done case esac function in echo exit
+    return export local
+
+JSON:
+  extensions: [.json]
+  quotes: ['"']
+  indent_after: '[{\[(]\s*\z'
+  dedent_on: '\A\s*[}\])]\z'
+  keywords: true false null
