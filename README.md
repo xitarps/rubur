@@ -111,7 +111,7 @@ para criar o `configs.yaml`.
   largura do explorador e a altura do terminal; dá para desligar em Settings
   ("Reopen with the window size it had"). Os três zooms também são editáveis em Settings.
 - Explorador de arquivos: clique direito em pasta, arquivo ou espaço vazio abre o menu
-  (New File, New Folder, Rename, Delete, Refresh). F2 renomeia e Delete apaga o item
+  (New File, New Folder, Open in File Manager, Copy Path, Rename, Delete). F2 renomeia e Delete apaga o item
   selecionado. Arraste um item para uma pasta (ou para o espaço vazio, que é a raiz)
   para movê-lo. Apagar manda para a lixeira (`gio trash`); se ela não estiver disponível
   (disco externo, `/tmp`), o editor oferece apagar de vez, depois de confirmar. Os
@@ -196,6 +196,7 @@ testáveis sem GTK.
 
 ## Limitações
 
-- O realce é por linha: comentários de bloco e strings de várias linhas não são acompanhados.
+- O pareamento de blocos (cor do `end` e do `}`) é uma heurística, não um parser.
+- Comentários de bloco aninhados do Rust (`/* /* */ */`) não são tratados.
 - Sem múltiplos cursores, minimapa nem dobra de código.
 - A substituição trata o texto como literal (sem `\1` de grupos da regex).

@@ -2,7 +2,7 @@
 
 # A small graphical text editor (GTK 3) organised as Model-View-Controller.
 module Rubur
-  VERSION = '0.2.0'
+  VERSION = '1.0.0'
 end
 
 require_relative 'rubur/gtk_runtime'
