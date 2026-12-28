@@ -103,6 +103,9 @@ para criar o `configs.yaml`.
   Fica embaixo, em cima, à esquerda ou à direita do editor (Settings). Vários
   terminais em abas: o botão "+" ou Ctrl+Shift+J cria um, duplo clique no nome renomeia
   (Enter confirma, Esc cancela), o x fecha, e as abas rolam quando são muitas.
+  Clique direito numa aba: **Rename**, **Close** e **Reopen Closed Terminal**, que também
+  está em View. Reabrir abre um shell novo, com o mesmo nome e na mesma pasta (o que
+  estava na tela não volta); os 10 últimos fechados ficam na lista.
 - Zoom em porcentagem (30% a 400%) sobre o tamanho da fonte: Ctrl + roda do mouse,
   Ctrl+= / Ctrl+- ou o número na barra de baixo, que abre um menu com "voltar ao
   padrão (100%)" e 50, 75, 100, 125, 150, 175 e 200%.

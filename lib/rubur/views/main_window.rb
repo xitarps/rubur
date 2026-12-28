@@ -80,10 +80,11 @@ module Rubur
         @terminal.empty? ? @terminal.add(directory) : @terminal.focus
       end
 
-      # Adds a terminal (showing the panel first when it is hidden).
-      def new_terminal(directory)
+      # Adds a terminal in +directory+, or, with none, brings back the one closed
+      # last (showing the panel first when it is hidden).
+      def new_terminal(directory = nil)
         @dock.show unless @dock.visible?
-        @terminal.add(directory)
+        directory ? @terminal.add(directory) : @terminal.reopen
       end
 
       def hide_terminal = @dock.hide

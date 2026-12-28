@@ -4,7 +4,7 @@ module Rubur
   module Views
     # The header of a terminal tab: a name that turns into an entry on double
     # click (Enter or leaving the field keeps it, Escape cancels) and a close
-    # button.
+    # button. A right click opens the menu given to #menu_items.
     class TerminalTabLabel
       attr_reader :widget, :title
 
@@ -13,11 +13,15 @@ module Rubur
         @label = Gtk::Label.new(title)
         @entry = build_entry
         @stack = build_stack
-        @widget = Gtk::Box.new(:horizontal, 6)
-        @widget.pack_start(@stack, false, false, 0)
-        @widget.pack_start(close_button(on_close), false, false, 0)
+        @widget = Gtk::EventBox.new
+        @widget.visible_window = false
+        @widget.add(row(on_close))
+        RightClick.new(@widget) { @items&.call }
         @widget.show_all
       end
+
+      # The block returns the menu's [label, action] items (none: no menu).
+      def menu_items(&items) = @items = items
 
       def editing? = @stack.visible_child_name == 'entry'
 
@@ -26,6 +30,15 @@ module Rubur
         @stack.visible_child_name = 'entry'
         @entry.grab_focus
         @entry.select_region(0, -1)
+      end
+
+      # For use from a menu: once the menu has closed, or it takes the focus back
+      # and ends the edit.
+      def begin_edit_later
+        GLib.idle_add(GLib::PRIORITY_DEFAULT_IDLE) do
+          begin_edit
+          false
+        end
       end
 
       # Keeps +text+ as the name unless it is blank.
@@ -38,6 +51,13 @@ module Rubur
       def cancel_edit = @stack.visible_child_name = 'label'
 
       private
+
+      def row(on_close)
+        Gtk::Box.new(:horizontal, 6).tap do |box|
+          box.pack_start(@stack, false, false, 0)
+          box.pack_start(close_button(on_close), false, false, 0)
+        end
+      end
 
       def rename(name)
         @title = name

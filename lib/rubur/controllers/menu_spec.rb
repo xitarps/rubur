@@ -55,6 +55,7 @@ module Rubur
         command(:toggle_sidebar, 'Toggle _Sidebar', '<Control>b'),
         command(:toggle_terminal, 'Toggle _Terminal', '<Control>j'),
         command(:new_terminal, 'Ne_w Terminal', '<Control><Shift>j'),
+        command(:reopen_terminal, '_Reopen Closed Terminal'),
         command(:toggle_word_wrap, 'Toggle _Word Wrap', '<Alt>z'),
         command(:toggle_whitespace, 'Show Whit_espace', '<Control><Shift>w'),
         command(:toggle_theme, 'Next _Theme', '<Control><Shift>t'),

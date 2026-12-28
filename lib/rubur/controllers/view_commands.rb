@@ -19,6 +19,12 @@ module Rubur
 
       def new_terminal = @window.new_terminal(terminal_directory)
 
+      def reopen_terminal
+        return notice('No closed terminal to reopen') unless @window.terminal.reopenable?
+
+        @window.new_terminal
+      end
+
       def toggle_word_wrap
         @preferences.toggle_word_wrap
         apply_preferences

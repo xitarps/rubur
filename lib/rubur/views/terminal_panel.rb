@@ -3,20 +3,22 @@
 module Rubur
   module Views
     # Several terminals as notebook tabs. Tabs scroll when there are many,
-    # can be renamed (double click) and closed; a "+" button adds one. Emits
+    # can be renamed (double click) and closed; a "+" button adds one. A closed
+    # terminal can be reopened (a new shell with the same name and folder). Emits
     # :empty when the last terminal goes away.
     class TerminalPanel
       include Observable
 
-      Entry = Struct.new(:terminal, :tab)
+      Entry = Struct.new(:terminal, :tab, :directory)
+      Closed = Struct.new(:name, :directory)
+      CLOSED_LIMIT = 10
 
       attr_reader :widget
 
       def initialize
         @entries = []
+        @closed = []
         @count = 0
-        @theme = nil
-        @font = nil
         @widget = build_notebook
       end
 
@@ -24,11 +26,12 @@ module Rubur
       def size = @entries.size
 
       # Adds a terminal running a shell in +directory+ and brings it forward.
-      def add(directory)
+      def add(directory, name: nil)
         terminal = TerminalView.new
         apply_style(terminal)
-        entry = Entry.new(terminal, nil)
-        entry.tab = TerminalTabLabel.new(next_name) { close(entry) }
+        entry = Entry.new(terminal, nil, directory)
+        entry.tab = TerminalTabLabel.new(name || next_name) { close(entry) }
+        entry.tab.menu_items { tab_menu(entry) }
         terminal.on(:exited) { close(entry) }
         terminal.on(:zoom) { |step| emit(:zoom, step) }
         show_entry(entry)
@@ -38,9 +41,20 @@ module Rubur
       def close(entry)
         return unless @entries.delete(entry)
 
+        remember_closed(entry)
         @widget.remove_page(@widget.page_num(entry.terminal.widget))
         entry.terminal.stop
         emit(:empty) if empty?
+      end
+
+      def reopenable? = !@closed.empty?
+
+      # Opens the terminal closed last again, as a new shell in the same folder
+      # with the same name; returns what was reopened, nil when nothing was.
+      def reopen
+        closed = @closed.pop
+        add(closed.directory, name: closed.name) if closed
+        closed
       end
 
       def focus = current&.terminal&.focus
@@ -60,6 +74,19 @@ module Rubur
       def names = @entries.map { |entry| entry.tab.title }
 
       private
+
+      def remember_closed(entry)
+        closed = Closed.new(entry.tab.title, entry.directory)
+        @closed = [*@closed, closed].last(CLOSED_LIMIT)
+      end
+
+      # The right-click menu of a terminal tab.
+      def tab_menu(entry)
+        items = [['Rename', -> { entry.tab.begin_edit_later }],
+                 ['Close', -> { close(entry) }]]
+        items += [:separator, ['Reopen Closed Terminal', -> { reopen }]] if reopenable?
+        items
+      end
 
       # Tabs can be dragged around, so the entry is found through its page.
       def current

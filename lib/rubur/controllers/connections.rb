@@ -54,7 +54,9 @@ module Rubur
       def connect_terminal
         @window.status_bar.on(:terminal_clicked) { toggle_terminal }
         connect_zoom
-        @window.terminal.on(:empty) { later { @window.hide_terminal } }
+        @window.terminal.on(:empty) do
+          later { @window.hide_terminal if @window.terminal.empty? }
+        end
         @window.terminal.on(:new_requested) { new_terminal }
       end
 

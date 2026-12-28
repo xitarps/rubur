@@ -5,8 +5,6 @@ module Rubur
     # The header of a notebook tab: title, modified dot and close button. A right
     # click opens a menu with the items given to #menu_items.
     class TabLabel
-      RIGHT_BUTTON = 3
-
       attr_reader :widget
 
       def initialize(title, &on_close)
@@ -15,8 +13,7 @@ module Rubur
         @widget = Gtk::EventBox.new
         @widget.visible_window = false
         @widget.add(row(on_close))
-        @menu = ContextMenu.new(@widget)
-        @widget.signal_connect('button-press-event') { |_, event| pressed(event) }
+        RightClick.new(@widget) { @items&.call }
         @widget.show_all
       end
 
@@ -34,15 +31,6 @@ module Rubur
           box.pack_start(@label, false, false, 0)
           box.pack_start(close_button(on_close), false, false, 0)
         end
-      end
-
-      # GTK expects true when the click was consumed (it is not a predicate).
-      def pressed(event) # rubocop:disable Naming/PredicateMethod
-        return false unless event.button == RIGHT_BUTTON
-
-        items = @items&.call
-        @menu.popup(event.x, event.y, items) if items&.any?
-        true
       end
 
       def close_button(on_close)

@@ -21,7 +21,8 @@ end
 require_relative 'rubur/background_job'
 
 %w[theme_palettes chrome_css theme app_style tags text_regions
-   text_clipboard clipboard_commands line_marks visible_lines block_colors syntax_scan
+   right_click text_clipboard clipboard_commands line_marks visible_lines
+   block_colors syntax_scan
    syntax_painter gutter whitespace_mark whitespace_grid whitespace_exact
    whitespace_markers rulers editor_view tab_label
    zoom_button status_bar_view dialogs font_families vte_bindings terminal_view
