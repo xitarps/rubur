@@ -4,21 +4,6 @@ Todas as mudanças notáveis do Rubur ficam aqui. O formato segue o
 [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e as versões seguem o
 [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
-
-### Adicionado
-- Menu de clique direito nas abas do terminal, com **Rename** (o mesmo do duplo
-  clique) e **Close**.
-- **Reopen Closed Terminal**, no menu da aba e em View: reabre o último terminal
-  fechado com o mesmo nome e na pasta em que foi aberto. O editor guarda os 10 últimos
-  fechados, que são esquecidos ao sair. O conteúdo da tela e o histórico do shell não
-  voltam.
-- Screenshot do editor no topo do README.
-
-### Corrigido
-- Ao fechar o último terminal, o painel só se esconde se continuar vazio. Antes,
-  reabrir um terminal logo em seguida fazia o painel sumir de novo.
-
 ## [1.0.0] - 2026-12-28
 
 Primeira versão estável: um editor de texto gráfico (GTK 3) escrito em Ruby, com
@@ -83,6 +68,13 @@ arquitetura MVC, no estilo do Sublime e do VS Code, para Linux (Ubuntu e derivad
   pela barra de baixo.
 - Vários terminais em abas: criar (botão **+ New** ou Ctrl+Shift+J), renomear com duplo
   clique, fechar e rolar quando são muitos. Zoom próprio (Ctrl + roda).
+- Menu de clique direito na aba do terminal: **Rename** (o mesmo do duplo clique) e
+  **Close**.
+- **Reopen Closed Terminal**, no menu da aba e em View: reabre o último terminal fechado
+  com o mesmo nome e na pasta em que foi aberto. O editor guarda os 10 últimos fechados,
+  que são esquecidos ao sair. O conteúdo da tela e o histórico do shell não voltam.
+- Fechar o último terminal esconde o painel, e reabrir um terminal logo em seguida o
+  mantém visível.
 
 ### Configuração
 - **Settings** (Ctrl+,): tema, tab, fonte e família da fonte, quebra de linha, zooms,
